@@ -34,7 +34,25 @@ template <class Abel> struct BIT_raq {
     inline Abel sum(int a, int b) {
         return sub_sum(0, b) + sub_sum(1, b) * b - sub_sum(0, a) - sub_sum(1, a) * a;
     }
-    
+    int lower_bound(Abel k) {
+        ++k;
+        int res = 0;
+        Abel s0 = UNITY_SUM, s1 = UNITY_SUM;  // dat[0], dat[1] の [0,res) の接頭辞和
+        int i0 = 1;
+        while (i0 * 2 <= N) i0 *= 2;
+        for (int i = i0; i > 0; i /= 2) {
+            int p = res + i;
+            if (p > N) continue;
+            Abel t0 = s0 + dat[0][p - 1];
+            Abel t1 = s1 + dat[1][p - 1];
+            if (t0 + t1 * p < k) {   // 先頭 p 個の和が k 未満なら進む
+                res = p;
+                s0 = t0;
+                s1 = t1;
+            }
+        }
+        return res;
+    }
     friend ostream& operator<<(ostream& os, BIT_raq bit) {
         for (int i = 0; i < bit.N; i++) {
             os << bit.sum(i, i + 1) << " ";
