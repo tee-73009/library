@@ -31,10 +31,7 @@ template <class Abel> struct BIT {
         }
         return os;
     }
-    //lower_bound
-    //find k-th number (k is 0-indexed)
-    int lower_bound(long long k) {
-        ++k;
+    int lower_bound(Abel k) {
         int res = 0;
         int N = 1;
         while (N < (int)dat.size()) N *= 2;
@@ -46,6 +43,8 @@ template <class Abel> struct BIT {
         }
         return res;
     }
-    //upper_bound
+    int upper_bound(Abel k) {
+        return lower_bound(k + 1);
+    }
 };
 }

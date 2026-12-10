@@ -35,7 +35,6 @@ template <class Abel> struct BIT_raq {
         return sub_sum(0, b) + sub_sum(1, b) * b - sub_sum(0, a) - sub_sum(1, a) * a;
     }
     int lower_bound(Abel k) {
-        ++k;
         int res = 0;
         Abel s0 = UNITY_SUM, s1 = UNITY_SUM;
         int i0 = 1;
@@ -52,6 +51,9 @@ template <class Abel> struct BIT_raq {
             }
         }
         return res;
+    }
+    int upper_bound(Abel k) {
+        return lower_bound(k + 1);
     }
     friend ostream& operator<<(ostream& os, BIT_raq bit) {
         for (int i = 0; i < bit.N; i++) {
