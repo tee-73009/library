@@ -37,7 +37,7 @@ template <class Abel> struct BIT_raq {
     int lower_bound(Abel k) {
         ++k;
         int res = 0;
-        Abel s0 = UNITY_SUM, s1 = UNITY_SUM;  // dat[0], dat[1] の [0,res) の接頭辞和
+        Abel s0 = UNITY_SUM, s1 = UNITY_SUM;
         int i0 = 1;
         while (i0 * 2 <= N) i0 *= 2;
         for (int i = i0; i > 0; i /= 2) {
@@ -45,7 +45,7 @@ template <class Abel> struct BIT_raq {
             if (p > N) continue;
             Abel t0 = s0 + dat[0][p - 1];
             Abel t1 = s1 + dat[1][p - 1];
-            if (t0 + t1 * p < k) {   // 先頭 p 個の和が k 未満なら進む
+            if (t0 + t1 * p < k) {
                 res = p;
                 s0 = t0;
                 s1 = t1;
